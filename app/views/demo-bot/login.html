@@ -1,0 +1,43 @@
+{% extends "layout.html" %}
+{% set pageName = "Staff sign in" %}
+{% block beforeContent %}
+{% endblock %}
+
+{% block content %}
+  <div class="nhsuk-grid-row">
+    <div class="nhsuk-grid-column-full">
+      <span class="nhsuk-caption-xl">NHSBSA</span>
+      <h1 class="nhsuk-heading-xl">Log in to AI Assistant</h1>
+      <!-- <p>Enter your credentials to access the AI Finance Assistant.</p> -->
+
+      <form action="welcome-bot" method="post" novalidate>
+        {% from "input/macro.njk" import input %}
+        {% from "password-input/macro.njk" import passwordInput %}
+
+        {{ input({
+          label: {
+            text: "Enter your user name",
+            size: "s"
+          },
+          id: "username",
+          name: "username",
+          classes: "nhsuk-u-width-one-third, nhsuk-input, full-width, nhsuk-input--width-20"
+        }) }}
+
+        {{ passwordInput({
+          label: {
+            text: "Password"
+          },
+          id: "example",
+          name: "example",
+          classes: "nhsuk-u-width-one-third"
+        }) }}
+
+        {{ button({
+          text: "Continue"
+        }) }}
+
+      </form>
+    </div>
+  </div>
+{% endblock %}
