@@ -2,7 +2,7 @@
 
 export default {
   // Service name
-  serviceName: 'AI Finance Assistant',
+  serviceName: 'Knowledge Assistant',
 
   // Port to run the prototype on locally
   port: 3000

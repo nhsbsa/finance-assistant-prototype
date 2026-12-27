@@ -10,7 +10,7 @@
 
 <div class="nhsuk-grid-row">
 <div class="nhsuk-grid-column-full">
-    <img src="/public/images/welcome-bot-img.png" alt="Describe what the image shows" width="600" height="400">
+    <img src="/assets/images/welcome-bot-img.png" alt="" width="25%" />
     <div class="chatbot">
         <div class="messages" id="messages">
             <h1 class="nhsuk-heading-xl">
@@ -50,9 +50,12 @@
         placeholder="Type your question..."
         onkeydown="if(event.key==='Enter') sendMessage()"
         ></textarea> -->
-        <button class="nhsuk-button nhsuk-u-margin-bottom-0" onclick="sendMessage()">
+        <form action="conversational-response" method="post" novalidate>
+        <button class="nhsuk-button nhsuk-u-margin-bottom-0" onclick="sendMessage()" type="submit">
         Send
         </button>
+        </form>
+
         <!-- <button class="nhsuk-button" data-module="nhsuk-button" type="submit" onclick="sendMessage()">
         Send
         </button> -->

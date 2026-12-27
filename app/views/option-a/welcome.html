@@ -1,0 +1,31 @@
+{% extends "layout.html" %}
+{% set pageName = "AI Finance Assistant" %}
+{% block header %}
+    {% include "../custom/header.html" %}
+{% endblock %}
+{% block beforeContent %}
+{% endblock %}
+{% block footer %}
+    {% include "../custom/footer.html" %}
+{% endblock %}
+
+{% block content %}
+<div class="nhsuk-grid-row">
+    <div class="nhsuk-grid-column-two-thirds">
+        <h1 class="nhsuk-heading-xl">
+            Hello! <spna>&#128075;</spna><br>I'm your AI knowledge assistant
+        </h1>
+        <p class="nhsuk-body">I'm an experimental tool that uses AI to answer questions and help you find information on Finance.</p>
+        <h2 class="nhsuk-heading-s">NHS knowledge assistant is AI and can make mistakes, Please double-check responses.</h2>
+
+        <form action="chatbot-conversation" method="post" novalidate>
+            <button class="nhsuk-button nhsuk-u-margin-bottom-9" type="submit">
+            Continue
+            </button>
+        </form>
+    </div>
+    <div class="nhsuk-grid-column-one-third">
+        <img src="/assets/images/welcome-bot.png" alt="welcome" width="250" height="250" />
+    </div>
+</div>
+{% endblock %}

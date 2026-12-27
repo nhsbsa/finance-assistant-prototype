@@ -1,0 +1,284 @@
+{% extends "layout.html" %}
+{% set pageName = "AI Finance Assistant" %}
+{% block header %}
+    {% include "../custom/header.html" %}
+{% endblock %}
+{% block beforeContent %}
+{% endblock %}
+{% block footer %}
+    {% include "../custom/footer.html" %}
+{% endblock %}
+
+{% block content %}
+<div class="nhsuk-grid-row">
+    <div class="nhsuk-grid-column-full">
+        <div class="widget">
+            <!-- <div class="">Chat</div> -->
+            <div class="chat"></div>
+            <div style="position: fixed; bottom: 0px; left: 0px; width: 100%; background-image: linear-gradient(rgba(255, 255, 255, 0) 0%, rgb(255, 255, 255) 15%); padding-top:40px; border-top: 0px solid #d8dde0;">
+                <div class="input-wraper nhsuk-width-container">
+                    <div class="composer">
+                        <!-- <input class="message" type="text" placeholder="Enter message"> -->
+         
+                        <!-- upload file -->
+<!-- <input class="nhsuk-file-upload__input" id="file-hint" name="file-hint" type="file" aria-describedby="file-hint-hint"> -->
+                         <!-- Enter prompt -->
+                        <!--<div class="nhsuk-form-group" style="width: 100%; margin-bottom: 0px;"> -->
+                        <label class="nhsuk-label nhsuk-u-visually-hidden" for="example-right-size">
+                            Provide a reason for continuing
+                        </label>
+                        <textarea class="nhsuk-textarea message" id="example-right-size" name="exampleRightSize" rows="1" placeholder="Ask question with AI Knowledge assistant"></textarea>
+                        <!-- </div> -->
+                        <button class="submit_message">
+                            <img src="/assets/images/send.svg" alt="Send" width="32" height="32" />
+                        </button>
+                    </div>
+                </div>
+                <p class="nhsuk-u-font-size-14 nhsuk-u-secondary-text-colour nhsuk-u-padding-top-1 nhsuk-u-padding-left-1 nhsuk-u-margin-bottom-1 nhsuk-width-container">Responses are AI-generated and may be inaccurate.</p>
+                <div style="padding: 5px; background-color: #005eb8; margin-top: 10px;"></div>
+
+            </div>
+
+
+        </div>
+    </div>
+  </div>
+  <style type="text/css" style="text/css">
+    /* Add your custom CSS here */
+
+        .widget {
+            /* width: 360px; */
+            height: 500px;
+            min-height: 500px;
+            display: flex;
+            flex-direction: column;
+            /* background: #fff;
+            border: 1px solid #ccc; */
+            border-radius: 8px;
+            overflow: hidden;
+            padding-bottom: 95px;
+        }
+
+        /* .header {
+            padding: 14px 16px;
+            background: #333;
+            color: #fff;
+            font-weight: bold;
+        } */
+
+        .chat {
+            flex: 1;
+            padding: 16px 0px 45px 0px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        .bubble {
+            max-width: 80%;
+            padding: 16px;
+            border-radius: 8px;
+            font-size: 16px;
+            line-height: 1.5;
+            color: #212b32;
+        }
+
+        .assistant {
+            /* align-self: flex-start; */
+            background: #ffffff;
+            position: relative;
+            margin-top: 25px;
+        }
+
+       .assistant:before {
+            text-indent: 40px;
+            height: 45px;
+            content: "AI assistant";
+            font-weight: bold;
+            color: #212b32;
+            display: block;
+            position: absolute;
+            top: -40px;
+            left: 0px;
+            background: url(/assets/images/welcome-bot.png) no-repeat left 0px;
+            background-size: 32px 32px;
+            padding-top: 3px;
+            }
+
+        .user {
+            align-self: flex-end;
+            background: #e6ebf6;
+            color: #212b32;
+            position: relative;
+            margin-top: 10px;
+            min-width: 80px;
+        }
+
+         .user:before {
+            text-indent: 40px;
+            height: 45px;
+            content: "You";
+            font-weight: bold;
+            color: #212b32;
+            display: block;
+            position: absolute;
+            top: -40px;
+            right: 4px;
+            background: url(/assets/images/user-chat-icon.png) no-repeat left 0px;
+            background-size: 32px 32px;
+            padding-top: 3px;
+            }
+
+        .composer {
+            display: flex;
+            /* padding: 12px; */
+            /* border-top: 1px solid #ccc; */
+            align-items:flex-end;
+        }
+
+        .message {
+            flex: 1;
+            /* padding: 10px; */
+            /* border: 1px solid #ccc; */
+            border-radius: 4px;
+
+            flex: 1 1 0%;
+            field-sizing: content;
+            min-height: 48px;
+            max-height: 360px;
+            overflow-y: auto;
+            background-color: white;
+            margin-bottom: 0px;
+            border-width: medium;
+            border-style: none;
+            border-color: currentcolor;
+            border-image: none;
+            outline: none;
+            box-shadow: none;
+            padding: 10px 20px;
+            resize: none;
+        }
+
+        .submit_message {
+            /* margin-left: 8px;
+            padding: 0 16px;
+            border: none;
+            border-radius: 4px;
+            background: #333;
+            color: #fff;
+            cursor: pointer; */
+
+            background: none;
+            border-width: medium;
+            border-style: none;
+            border-color: currentcolor;
+            border-image: none;
+            cursor: pointer;
+            padding: 8px;
+            display: flex;
+            align-items: center;
+        }
+
+        .upload-file {
+            display: flex;
+            align-items: center;
+        }
+  
+
+  </style>
+<script type="text/javascript">
+const message = document.querySelector('.message');
+const chat = document.querySelector('.chat');
+const submit = document.querySelector('.submit_message');
+
+const scripts = [
+    {
+        // | means OR, so this matches any one of these words.
+        // The i at the end = case-insensitive ("Price" matches too).
+        match: /price|cost|quote|budget|how much/i,
+        reply:
+            "Most projects land between £3k and £12k depending on scope. Tell us about yours in the contact form and we'll come back with a real number within 24 hours."
+    },
+    {
+        // Same idea: match any of these booking-related words, ignoring case.
+        match: /book|call|meeting|schedule|talk/i,
+        reply:
+            "Great — leave your details in the contact form below and we'll send over a booking link. We reply within 24 hours."
+    },
+    {
+        // \b is a word boundary, so \bai\b only matches "ai" as a whole word
+        // (not the "ai" inside "email" or "chair").
+        match: /service|offer|chatbot|voice|search|automation|content|\bai\b|build/i,
+        reply:
+            'We design and build websites, then wire in the AI layer: chatbots, voice agents, smart search, workflow automation, and AI content.'
+    },
+    {
+        // ^ means "start of the text", so this only matches a greeting at the
+        // very beginning. \b ends it on a word boundary so "hiya" won't match.
+        match: /^(hi|hey|hello|yo)\b/i,
+        reply: 'Hi! Ask me about Finance related questions, policies, guidances, or customer queries.'
+    },
+   
+];
+
+const fallback = `Sorry I can't help with that! The fastest way to contact us is by phone using the following number: 123456`;
+
+const messages = [
+    {role: 'assistant', text: 'Hi! How can I help you today?'}
+]
+
+function addBubble(m){
+    const bubble = document.createElement('div');
+    bubble.classList.add('bubble', m.role);
+    bubble.innerText = m.text;
+    chat.appendChild(bubble)
+    chat.scrollTop = chat.scrollHeight;
+}
+
+function showTyping(){
+    const indicator = document.createElement('div');
+    indicator.classList.add('bubble', 'assistant');
+    indicator.innerHTML =  '<span></span><span></span><span></span>';
+    chat.appendChild(indicator)
+    chat.scrollTop = chat.scrollHeight;
+    return indicator
+}
+
+messages.forEach(addBubble)
+
+function submitMessage(){
+    const text = message.value.trim();
+    if (!text) return;
+
+    const userMsg = {role: 'user', text}
+
+    messages.push(userMsg)
+
+    addBubble(userMsg)
+
+    message.value = '';
+
+    const reply = scripts.find((s) => s.match.test(text))?.reply ?? fallback;
+    const botMsg = {role: 'assistant', text: reply};
+
+    const indicator = showTyping();
+
+    setTimeout(() => {
+        indicator.remove();
+        messages.push(botMsg);
+        addBubble(botMsg)
+    }, 1200)
+
+}
+
+submit.addEventListener('click', submitMessage);
+
+message.addEventListener('keydown', (e) => {
+    if(e.key === 'Enter' ){
+        e.preventDefault();
+        submitMessage()
+    }
+})
+</script>
+{% endblock %}

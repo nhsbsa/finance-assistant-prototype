@@ -12,6 +12,11 @@
   <link href="/stylesheets/main.css" rel="stylesheet">
 {% endblock %}
 
+{% block stylesheets %}
+  {{ super() }}
+  <link href="/public/css/custom-bot2.css" rel="stylesheet" type="text/css" />
+{% endblock %}
+
 <!-- Edit the header -->
 <!-- Header code examples can be found at https://service-manual.nhs.uk/design-system/components/header -->
 {% block header %}

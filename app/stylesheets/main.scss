@@ -1,3 +1,4 @@
+
 // Import NHS.UK frontend library
 @use "nhsuk-frontend/dist/nhsuk" as * with (
   $nhsuk-assets-path: "/nhsuk-frontend/assets/"
@@ -17,17 +18,42 @@
 //   padding: 30px 15px;
 // }
 
-.chatbot {
-  width: 100%;
-  // max-width: 430px;
-  height: 500px;
-  // min-height: 100vh;
-  // background: white;
-  // border-radius: 14px;
-  // box-shadow: 0 4px 20px #0001;
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
+::-webkit-scrollbar {
+    display: none !important;
+}
+
+.nhsuk-main-wrapper {
+    padding-bottom: 0px;
+        padding-top: 40px;
+}
+
+.nhsuk-header-custom {
+  // position: fixed;
+  // z-index: 99999;
+  // width: 100%;
+  z-index: 100;
+  // background-color: #fff;
+  position: sticky;
+  top: 0;
+}
+
+    // z-index: 100;
+    // background-color: #fff;
+    // position: sticky;
+    // top: 0;
+
+// .nhsuk-footer {
+//   display: none;
+// }
+
+
+  .chatbot {
+    width: 100%;
+    height: 90vh;
+    overflow: hidden;
+    display: flex;
+    align-items: flex-end;
+    flex-direction: column;
 }
 
 .header {
@@ -43,19 +69,26 @@
   flex: 1;
   padding: 18px;
   overflow-y: auto;
+  padding-bottom: 60px;
+  overflow-anchor: none;
+  width: 100%;
 }
 
 .message {
   padding: 12px 15px;
   margin-bottom: 12px;
   border-radius: 12px;
-  max-width: 85%;
+  // max-width: 85%;
   line-height: 1.5;
-  font-size: 14px;
+  // font-size: 14px;
   align-self: self-end;
   width: fit-content;
 }
-
+.message:focus {
+  outline: none;
+  border: none;
+  box-shadow: none;
+}
 .bot {
   background: #eef2f7;
   color: #222;
@@ -63,17 +96,21 @@
 }
 
 .user-prompt {
-  display: flex;
+  // display: flex;
   padding: 15px 0px;
   border-top: 1px solid #ddd;
   gap: 10px;
-  position: fixed;
-  bottom: 0;
   left: 0;
   width: 100%;
   background: white;
   padding: 30px;
   box-shadow: 0 -2px 5px #0001;
+  // position: fixed;
+  bottom: 6px;
+  z-index: 9999;
+  margin-bottom: auto;
+  display: flex;
+  position: sticky;
 }
 .user-prompt input {
 height: 64px;
@@ -129,4 +166,16 @@ input {
   color: #777;
   font-size: 13px;
   margin-bottom: 12px;
+}
+
+.input-wraper {
+    display: flex;
+    flex-direction: column;
+    // flex: 1 1 0%;
+    border-radius: 26.26px;
+    padding: 0px;
+    margin-bottom: 0px;
+    overflow: hidden;
+    background-color: white;
+    border: 2px solid rgb(11, 12, 12);
 }
