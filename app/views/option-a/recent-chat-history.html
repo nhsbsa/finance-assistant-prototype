@@ -1,0 +1,28 @@
+{% extends "layout.html" %}
+{% set pageName = "Recent chat history" %}
+{% block header %}
+    {% include "../custom/header.html" %}
+{% endblock %}
+{% block beforeContent %}
+{% endblock %}
+{% block footer %}
+    {% include "../custom/footer.html" %}
+{% endblock %}
+
+{% block content %}
+<div class="nhsuk-grid-row">
+    <div class="nhsuk-grid-column-full">
+        <h1 class="nhsuk-heading-l">Recent chat history</h1>
+        <div class="nhsuk-card">
+            <div class="nhsuk-card__content">
+                <!-- <h2 class="nhsuk-card__heading nhsuk-heading-l">
+                You have no recent chats
+                </h2> -->
+                <p class="nhsuk-card__description">
+                You have no recent chats
+                </p>
+            </div>
+            </div>
+    </div>
+</div>
+{% endblock %}
