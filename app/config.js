@@ -2,7 +2,7 @@
 
 export default {
   // Service name
-  serviceName: 'Knowledge Assistant',
+  serviceName: 'Business Services Authority',
 
   // Port to run the prototype on locally
   port: 3000
